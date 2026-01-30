@@ -1,0 +1,938 @@
+/* =============== rhinus tema =============== */
+/* Tip: saca los colores reales con Inspeccionar -> color del navbar/btns y reemplaza aquí */
+:root{
+  --rhinus-bg: #f6f7fb;
+  --rhinus-surface: #ffffff;
+
+  --rhinus-navy: #0b1a36;   /* barra superior */
+  --rhinus-navy-2: #0f244a; /* hover/variación */
+  --rhinus-text: #0f172a;
+  --rhinus-muted: #667085;
+
+  /*--rhinus-border: #e6e8ee;*/
+  --rhinus-shadow: 0 10px 25px rgba(16,24,40,.08);
+
+  --rhinus-radius: 16px;
+  
+}
+/* ===== Secciones (Descripción / Evidencia) ===== */
+body.top-navigation .rhinus-section-title{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  /*margin: 0 0 12px;*/
+  border-radius: 16px;
+  background: #eef2f8;              /* tu color de cards */
+  border: 1px solid rgba(17,77,115,.10);
+}
+
+body.top-navigation .rhinus-section-title__text{
+  margin: 0;
+  font-size: 13px;
+  font-weight: 950;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: #0f172a;
+  
+}
+/* ===== Textareas RHINUS ===== */
+body.top-navigation .operacion-ticket-form textarea{
+  width: 100%;
+  border-radius: 16px !important;
+  border: 1px solid rgba(148,163,184,.35) !important;
+  background: #fff !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 10px 22px rgba(16,24,40,.06);
+  transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+body.top-navigation .operacion-ticket-form textarea:focus{
+  outline: none !important;
+  border-color: rgba(63,95,143,.55) !important;
+  box-shadow: 0 0 0 4px rgba(63,95,143,.14), 0 12px 26px rgba(16,24,40,.08);
+}
+
+/* Descripción un poco más alta para que se sienta “zona de escritura” */
+body.top-navigation textarea[name*="[descripcion]"]{
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ===== Helper de evidencia ===== */
+body.top-navigation label[for="evidencia-url"]{
+  font-size: 13px;
+  font-weight: 650;
+  color: #475569;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+
+/* ===== Estilos generales ===== */
+
+body{
+  background: var(--rhinus-bg);
+  color: var(--rhinus-text);
+  /*font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;*/
+}
+
+/* Contenedor general */
+.rhinus-wrap{
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+}
+
+/* Navbar: se ve más premium sin cambiar color */
+.navbar, .navbar-inverse{
+  background: var(--rhinus-navy) !important;
+  border: 0 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.navbar .navbar-brand{
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+/* Títulos */
+.page-title{
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+  margin: 6px 0 14px;
+}
+.page-subtitle{
+  color: var(--rhinus-muted);
+  margin: 0 0 18px;
+}
+
+/* Tarjetas / contenedores “bonitos” */
+.rhinus-card{
+  background: var(--rhinus-surface);
+  border: 1px solid var(--rhinus-border);
+  border-radius: var(--rhinus-radius);
+  box-shadow: var(--rhinus-shadow);
+  padding: 16px;
+}
+/* Botones*/
+.btn{
+  border-radius: 999px !important;
+  padding: 10px 16px !important;
+  font-weight: 700 !important;
+}
+.btn-primary{
+  background: var(--rhinus-navy) !important;
+  border-color: var(--rhinus-navy) !important;
+}
+.btn-primary:hover{
+  background: var(--rhinus-navy-2) !important;
+  border-color: var(--rhinus-navy-2) !important;
+}
+
+/* Tablas */
+.table{
+  background: var(--rhinus-surface);
+  border: 1px solid var(--rhinus-border);
+  border-radius: var(--rhinus-radius);
+  overflow: hidden;
+}
+.table thead th{
+  background: #f2f4f7;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #344054;
+  border-bottom: 1px solid var(--rhinus-border) !important;
+}
+.table td{
+  vertical-align: middle !important;
+  border-top: 1px solid #f0f2f5 !important;
+}
+.table tbody tr:hover{
+  background: #fafbff;
+}
+
+/* Mensajes vacíos */
+.empty, .kv-empty{
+  color: var(--rhinus-muted);
+  padding: 18px !important;
+}
+
+.nav > li > a {
+  color: #000000;
+  font-weight: 600;
+  padding: 14px 20px 14px 25px;
+  display: block;
+}
+/* aquiiiiii adjutar evidencia */
+
+.ibox{/*contenedores del formulario ibooooooooox */
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e6e8ee;
+  box-shadow: 0 12px 28px rgba(16,24,40,.10);
+  background: #fff;
+}
+
+/* File input cambios */
+.ibox-content input[type="file"].form-control{
+  height: auto !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  border: 1px dashed #d0d5dd !important;
+  background: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+/* ===== Labels del formulario dentro de ibox ===== */
+.ibox-content label{
+  font-weight: 800;
+  color: #0b1f2e;
+  margin-bottom: 8px;
+}
+
+/* tabs para usuarios internos/externos  */
+.rhinus-tabs{
+  border-bottom: 1px solid #e6e8ee !important;
+  margin-top: 10px;
+}
+.rhinus-tabs > li{
+  margin-bottom: -1px;
+}
+.rhinus-tabs > li > a{
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 10px 16px !important;
+  font-weight: 800;
+  color: #667085 !important;
+  background: transparent !important;
+}
+
+/* scroll horizontal  */
+/* scroll tabla SIEMPRE (desktop + mobile) */
+body.top-navigation .fixed-table-body{
+  max-height: 520px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;     
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px !important;
+
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  
+}
+
+body.top-navigation .fixed-table-body::-webkit-scrollbar{
+  height: 10px;
+  width: 10px;
+}
+body.top-navigation .fixed-table-body::-webkit-scrollbar-thumb{
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+body.top-navigation .fixed-table-body::-webkit-scrollbar-track{
+  background: transparent;
+}
+/* fin scroll  */
+/* aqui iconos segun la accion que tengaaaaan*/
+body.top-navigation td.btt-icons{
+  white-space: nowrap !important;
+}
+body.top-navigation td.btt-icons a.fa{
+  width: 40px !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  margin: 0 6px !important;
+  border-radius: 14px !important;
+
+  background: rgba(148,163,184,.18) !important;
+  border: 1px solid rgba(148,163,184,.30) !important;
+
+  color: #244b74 !important;
+ 
+
+  box-shadow: 0 10px 22px rgba(16,24,40,.08) !important;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+body.top-navigation td.btt-icons a.fa:hover{
+  transform: translateY(-1px) !important;
+  background: rgba(148,163,184,.26) !important;
+  box-shadow: 0 14px 28px rgba(16,24,40,.12) !important;
+}
+
+/* iconos ver y edito*/
+body.top-navigation td.btt-icons a.fa-eye{ color: #244b74; }
+body.top-navigation td.btt-icons a.fa-pencil{ color: #156097; }
+
+/* rojo el de borrar */
+body.top-navigation td.btt-icons a.fa-trash,
+body.top-navigation td.btt-icons a.fa-trash-o{
+  color: #b42318 !important;
+  background: rgba(180,35,24,.10) !important;
+  border-color: rgba(180,35,24,.18) !important;
+}
+body.top-navigation td.btt-icons a.fa-trash:hover,
+body.top-navigation td.btt-icons a.fa-trash-o:hover{
+  background: rgba(180,35,24,.16) !important;
+}/*fin icono*/
+/*modal ticket creado *********************************************/
+#modalTicketCreado .modal-dialog{ max-width: 440px; }
+#modalTicketCreado .modal-content{
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(16,24,40,.20);
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  position: relative;
+}
+/* Header */
+#modalTicketCreado .rhinus-head{
+  padding: 18px 22px 16px 22px;
+}
+#modalTicketCreado .rhinus-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #114d73;
+  background: rgba(17,77,115,.10);
+  border: 1px solid rgba(17,77,115,.18);
+}
+#modalTicketCreado .rhinus-body{
+  padding: 18px 26px 28px 26px;
+  text-align: center;
+  position: relative;
+}
+/* icono y animacion*/
+#modalTicketCreado .rhinus-icon{
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(47,111,179,.22), rgba(17,77,115,.10) 55%, rgba(255,255,255,0) 100%),
+    rgba(17,77,115,.10);
+  border: 1px solid rgba(17,77,115,.20);
+  box-shadow: 0 20px 48px rgba(17,77,115,.22);
+  position: relative;
+  animation: rhinusPop .42s ease-out both;
+}
+
+#modalTicketCreado .rhinus-icon i{
+  font-size: 44px;
+  color: #3f5f8f;
+  z-index: 1;
+  animation: rhinusPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes rhinusPop{
+  from{ transform: scale(.88); opacity: 0; }
+  to{ transform: scale(1); opacity: 1; }
+}
+@keyframes rhinusPulse{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.06); }
+}
+
+/* txto */
+#modalTicketCreado .rhinus-title{
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 950;
+  color: #0f172a;
+  letter-spacing: -.25px;
+}
+#modalTicketCreado .rhinus-text{
+  margin: 0 0 18px;
+  color: #64748b;
+  font-weight: 650;
+  line-height: 1.45;
+}
+/* btn  */
+#modalTicketCreado .rhinus-btn{
+ 
+  background: #3f5f8f ;
+  color: #fff;
+  box-shadow: 0 18px 38px rgba(17,77,115,.26);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+#modalTicketCreado .rhinus-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 24px 52px rgba(17,77,115,.32);
+  filter: brightness(1.03);
+}
+@media (max-width: 480px){
+  #modalTicketCreado .modal-dialog{ margin: 18px; }
+  #modalTicketCreado .rhinus-body{ padding: 18px 18px 22px 18px; }
+}/* fin modal ticket creado  */
+/* contenedor del filtro*/
+
+body.top-navigation .operacion-ticket-index .rhinus-filter-wrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+body.top-navigation .operacion-ticket-index .rhinus-filterbar{
+  width:100%;
+  max-width:980px;
+  margin:18px auto;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-radius:22px;
+  background:rgba(255,255,255,.88);
+  border:1px solid #e6edf7;
+  box-shadow:0 16px 35px rgba(16,24,40,.12);
+}
+/* IZQ: ocupa espacio y empuja el botón */
+body.top-navigation .operacion-ticket-index .rhinus-filter-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex:1 1 auto;
+  min-width:0;
+}
+/* label */
+body.top-navigation .operacion-ticket-index .rhinus-filter-label{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+  white-space:nowrap;
+}
+body.top-navigation .operacion-ticket-index .rhinus-filter-title{
+  font-weight:900;
+  color:#0f172a;
+}
+body.top-navigation .operacion-ticket-index .rhinus-filter-sub{
+  margin-top:4px;
+  font-weight:700;
+  color:#64748b;
+  font-size:13px;
+}
+/* inputs/select */
+body.top-navigation .operacion-ticket-index input.rhinus-input,
+body.top-navigation .operacion-ticket-index select.rhinus-input:focus{
+  height:44px;
+  border-radius:12px;
+  border:1px solid #e5eaf2;
+  background:#fff;
+  padding:10px 14px;
+  font-size:16px;
+  color:#0f172a;
+
+  /*box-shadow:0 10px 18px rgba(16,24,40,.08);*/
+   outline: none !important;
+  border-color: rgba(63,95,143,.55) !important;
+  box-shadow: 0 0 0 4px rgba(63,95,143,.14), 0 12px 26px rgba(16,24,40,.08);
+}
+/* tamaños como referencia */
+body.top-navigation .operacion-ticket-index .rhinus-date{
+  flex:0 0 190px;
+  width:190px;
+}
+body.top-navigation .operacion-ticket-index .rhinus-select{
+  flex:0 0 420px;
+  width:420px;
+  max-width:520px;
+}
+/* BOTÓN (separación real) */
+body.top-navigation .operacion-ticket-index .rhinus-btn-create{
+  margin-left:auto !important; 
+  flex:0 0 auto;
+
+  height:44px;
+  border-radius:999px;
+  padding:0 18px;
+
+  font-weight:900;
+  font-size:16px;
+
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+
+  white-space:nowrap;
+
+  /* para btn-primary */
+  background:#3f5f8f !important;
+  border:0;
+  color:#fff;
+  box-shadow:0 18px 35px rgba(63,95,143,.28);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+body.top-navigation .operacion-ticket-index .rhinus-btn-create:hover{
+  transform:translateY(-1px);
+  box-shadow:0 24px 52px rgba(63,95,143,.32);
+  filter:brightness(1.03);
+}
+/* responsive */
+@media (max-width:900px){
+  body.top-navigation .operacion-ticket-index .rhinus-filterbar{
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  body.top-navigation .operacion-ticket-index .rhinus-filter-left{
+    width:100%;
+    flex-wrap:wrap;
+  }
+  body.top-navigation .operacion-ticket-index .rhinus-date,
+  body.top-navigation .operacion-ticket-index .rhinus-select{
+    width:100%;
+    max-width:100%;
+    flex:1 1 100%;
+  }
+  body.top-navigation .operacion-ticket-index .rhinus-btn-create{
+    width:100%;
+    justify-content:center;
+    margin-left:0;
+  }
+}
+/******* 3 cards conteo ticket*/
+body.top-navigation .rhinus-kpis{
+  max-width: 980px;
+  margin: 18px auto 14px;
+  padding: 0;
+
+  display: flex;
+  gap: 18px;
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* cada KPI como mini-card */
+body.top-navigation .rhinus-kpi{
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  padding: 18px;
+  border-radius: 18px;
+
+  background: #eef2f8;
+  border: 0;
+
+  box-shadow: 0 18px 45px rgba(16,24,40,.12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body.top-navigation .rhinus-kpi:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 22px 55px rgba(16,24,40,.16);
+}
+/* icono circular (como la referencia) */
+body.top-navigation .rhinus-kpi-icon{
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #3f5f8f ;
+  box-shadow: 0 10px 22px rgba(47,111,179,.25);
+}
+/* textos */
+body.top-navigation .rhinus-kpi-label{
+  font-size: 13px;
+  font-weight: 650;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+body.top-navigation .rhinus-kpi-value{
+  font-size: 28px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.05;
+}
+/* Responsive: de 3 a columna */
+@media (max-width: 900px){
+  body.top-navigation .rhinus-kpis{
+    flex-direction: column;
+  }
+}/* fin 3 cards */
+/*encabezado tabla*/
+/* HEADER igual al “card tone” */
+body.top-navigation .bootstrap-table .table thead th{
+  background: #eef2f8 !important; /* mismo tono suave tipo card */
+  color: #0f172a !important;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  border-bottom: 1px solid #d7dee9 !important;
+}
+/* también el <thead> por si el plugin pone estilos */
+body.top-navigation .bootstrap-table .table thead{
+  background: #e5eaef !important;
+}/*fin encabezado tabla*/
+/* modal avisooooo*/
+#modalAviso.rhinus-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  /* overlay sin blur */
+  background: rgba(15, 23, 42, .35);
+}
+/* centrado modal */
+#modalAviso .rhinus-modal__dialog{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(520px, 92vw);
+  border-radius: 24px;
+  overflow: hidden;
+
+  background: #fff;
+  border: 0;
+  box-shadow: 0 30px 80px rgba(16,24,40,.22);
+
+  padding: 22px 26px 26px;
+  text-align: center;
+}
+#modalAviso .rhinus-modal__icon{
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+
+  margin: 6px auto 14px;
+  display: grid;
+  place-items: center;
+
+  font-size: 44px;
+  font-weight: 950;
+  color: #b45309;
+
+  background:
+    radial-gradient(circle at 30% 30%, rgba(245,158,11,.18), rgba(245,158,11,.08) 55%, rgba(255,255,255,0) 100%),
+    rgba(245,158,11,.10);
+
+  border: 1px solid rgba(245,158,11,.20);
+  box-shadow: 0 20px 48px rgba(245,158,11,.20);
+  animation: rhinusPulse 1.6s ease-in-out infinite;
+}
+
+#modalAviso .rhinus-modal__title{
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 950;
+  color: #0f172a;
+  letter-spacing: -.25px;
+}
+
+#modalAviso .rhinus-modal__text,
+#modalAviso .rhinus-modal__text1{
+  margin: 0 0 18px;
+  color: #475569;
+  font-weight: 650;
+  line-height: 1.55;
+}
+/* texto largo justificado */
+#modalAviso .rhinus-modal__text1{
+  text-align: justify;
+  text-justify: inter-word;
+}
+#modalAviso .rhinus-modal__btn{
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 28px;
+
+  background: #3f5f8f;
+  color: #fff;
+
+  font-weight: 900;
+  letter-spacing: .02em;
+
+  box-shadow: 0 18px 38px rgba(17,77,115,.26);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+#modalAviso .rhinus-modal__btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 24px 52px rgba(17,77,115,.32);
+  filter: brightness(1.03);
+}
+
+/* móvil */
+@media (max-width: 480px){
+  #modalAviso .rhinus-modal__dialog{
+    padding: 18px 18px 20px;
+    border-radius: 20px;
+  }
+}
+/***************************/ 
+/*menu nuevoooooooooooooooooooooooooooooo*/
+/* ====== RHINUS SIDEBAR LAYOUT ====== */
+body.top-navigation .rhinus-layout{
+  display:flex;
+  min-height:100vh;
+}
+
+body.top-navigation .rhinus-sidebar{
+  width: 260px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+
+  background: #eef2f8;
+  border-right: 1px solid rgba(255,255,255,.08);
+  padding: 18px 14px;
+
+  display:flex;
+  flex-direction:column;
+  gap: 14px;
+}
+
+body.top-navigation .rhinus-sidebar__brand{
+  padding: 8px 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+body.top-navigation .rhinus-sidebar__logo{
+  width: 150px;
+  height: auto;
+  display:block;
+}
+
+body.top-navigation .rhinus-sidebar__nav{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+body.top-navigation .rhinus-sidebar__item{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+
+  padding: 12px 12px;
+  border-radius: 14px;
+
+  color: #3f5f8f;
+  font-weight: 750;
+  text-decoration:none;
+
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+
+  transition: transform .12s ease, background .12s ease;
+}
+body.top-navigation .rhinus-sidebar__item:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.07);
+}
+
+body.top-navigation .rhinus-sidebar__item.active{
+  background: rgba(3,105,161,.25);
+  border-color: rgba(3,105,161,.35);
+}
+
+body.top-navigation .rhinus-sidebar__footer{
+  margin-top:auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+body.top-navigation .rhinus-main{
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 0; /* tu layout ya trae paddings en page-heading */
+}
+
+/* Responsive: sidebar colapsa */
+@media (max-width: 992px){
+  body.top-navigation .rhinus-sidebar{ display:none; }
+  body.top-navigation .rhinus-main{ width:100%; }
+}
+/* ====== FIN RHINUS SIDEBAR LAYOUT ====== */
+/* ====== MODO SIDEBAR: que no se encajone el contenido ====== */
+body.has-sidebar .rhinus-wrap{
+  max-width: none !important;   /* antes 1220px */
+  width: 100%;
+  margin: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+body.has-sidebar .operacion-ticket-index .rhinus-filterbar{
+  max-width: none !important;   /* antes 980px */
+}
+
+/* Opcional: que la tabla aproveche el ancho */
+body.has-sidebar .table-responsive,
+body.has-sidebar .fixed-table-container,
+body.has-sidebar .fixed-table-body{
+  width: 100%;
+}
+body.has-sidebar .rhinus-page-heading{
+  padding-left: 24px !important;
+}
+/*************************************************************ojito aqui*/
+body.has-sidebar .rhinus-wrap{
+  max-width: none !important;
+  width: 100%;
+}
+
+body.has-sidebar .operacion-ticket-index .rhinus-filterbar{
+  max-width: none !important;
+}
+/**********************************************otro ojito aqui*/
+body.has-sidebar .rhinus-page-heading{
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+/* ====== FIN MODO SIDEBAR ====== */
+/**********************************************si no queda se borra todo esto*/
+/* =========================================================
+   RHINUS TOPBAR (META + BREADCRUMBS + SEARCH + ACTIONS)
+   Pegar al final del CSS
+   ========================================================= */
+
+.rhinus-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 18px;
+  background:#EEF2F8;
+  border-bottom:1px solid rgba(2,6,23,.08);
+  box-shadow:0 6px 18px rgba(2,6,23,.06);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.rhinus-topbar__left{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.rhinus-topbar__meta{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:260px; /* para que no se aplaste */
+}
+
+.rhinus-topbar__subtitle{
+  font-weight:600;
+  color:#64748b;
+  font-size:13px;
+}
+
+.rhinus-topbar__crumbs .breadcrumb{
+  margin:0;
+  padding:0;
+  background:transparent;
+}
+
+.rhinus-topbar__crumbs .breadcrumb-item + .breadcrumb-item::before{
+  content:"/";
+  color:#94a3b8;
+  padding:0 6px;
+}
+
+.rhinus-topbar__crumbs a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+}
+.rhinus-topbar__crumbs a:hover{
+  text-decoration:underline;
+}
+.rhinus-topbar__crumbs .breadcrumb-item strong{
+  color:#0f172a;
+}
+
+/* SEARCH */
+.rhinus-topbar__search{
+  flex:1;
+  min-width:240px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(2,6,23,.10);
+  border-radius:14px;
+  padding:10px 12px;
+  box-shadow:0 10px 22px rgba(16,24,40,.06);
+}
+
+.rhinus-topbar__search i{
+  color:#64748b;
+}
+
+.rhinus-topbar__search input{
+  border:0 !important;
+  outline:none !important;
+  background:transparent !important;
+  width:100%;
+}
+
+/* ACTIONS */
+.rhinus-topbar__actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.rhinus-topbar__iconbtn{
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(2,6,23,.10);
+  color:#0f172a;
+  text-decoration:none;
+}
+.rhinus-topbar__iconbtn:hover{
+  background:#fff;
+}
+
+.rhinus-topbar__chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.75);
+  border:1px solid rgba(2,6,23,.10);
+  color:#0f172a;
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* Evita que el page heading se vea “doble” */
+.rhinus-page-heading{
+  margin-top: 0;
+}
+/*hasta aqui se borra si no queda bien*/
+
+
+
