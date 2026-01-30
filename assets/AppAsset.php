@@ -22,7 +22,10 @@ class AppAsset extends AssetBundle
         'css/my_css/ui.css',
         'css/my_css/views.css',
         'css/toastr/toastr.min.css',
+<<<<<<< HEAD
         'css/lerco-theme.css',
+=======
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
     ];
 
     public $cssOptions = [

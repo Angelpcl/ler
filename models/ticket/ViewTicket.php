@@ -111,12 +111,41 @@ class ViewTicket extends \yii\db\ActiveRecord
         'updated_by_user',
           ])
           ->from(self::tableName());
+<<<<<<< HEAD
 
         // Si existe clienteRazonSocial, filtrar por cliente_id
         if (isset(Yii::$app->user->identity->clienteRazonSocial)) {
             $query->where(['cliente_id' => Yii::$app->user->identity->clienteRazonSocial->id]);
         }
 
+=======
+          // FILTRO POR USUARIO (NO ADMIN)
+          $user = Yii::$app->user->identity;
+          
+          if (!Yii::$app->user->can('admin')) {
+            // Mostrar SOLO tickets del usuario
+            $query->andWhere([
+        'created_by' => $user->id
+        ]);
+        // (opcional) si manejas cliente
+        if (!empty($user->cliente_razon_social_id)) {
+            $query->andWhere([
+                'cliente_id' => $user->cliente_razon_social_id
+        ]);
+    }
+}
+
+
+        // Si existe clienteRazonSocial, filtrar por cliente_id
+        if (!empty(Yii::$app->user->identity->clienteRazon_social_id)) {
+            $query->andWhere([
+                'cliente_id' => Yii::$app->user->identity->cliente_razon_social_id
+                ]);
+        }
+
+
+
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
         // Continuar con el orden, paginación, etc.
         $query->orderBy($orderBy)
               ->offset($offset)
@@ -170,6 +199,7 @@ class ViewTicket extends \yii\db\ActiveRecord
         }
 
 
+<<<<<<< HEAD
         if (isset($filters['reembolso_status']) && $filters['reembolso_status']) {
             if (Ticket::REEMBOLSO_STATUS_PROGRESO == $filters['reembolso_status']) {
                 $query->where('num_rembolso_realizados < num_rembolso_faltantes');
@@ -182,6 +212,22 @@ class ViewTicket extends \yii\db\ActiveRecord
                 ]);
             }
         }
+=======
+        //se modifico aqui para el filtro de reembolso
+        if (isset($filters['reembolso_status']) && $filters['reembolso_status']) {
+    if (Ticket::REEMBOLSO_STATUS_PROGRESO == $filters['reembolso_status']) {
+        $query->andWhere('num_rembolso_realizados < num_rembolso_faltantes');
+    } elseif (Ticket::REEMBOLSO_STATUS_TERMINADO == $filters['reembolso_status']) {
+        $query->andWhere(['num_rembolso_faltantes' => 0]);
+    } else {
+        $query->andWhere(['or',
+            ['<', 'num_rembolso_realizados', 'num_rembolso_faltantes'],
+            ['>=', 'num_rembolso_faltantes', 0],
+        ]);
+    }
+}
+
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 
         if ($search) {
             $query->andFilterWhere([

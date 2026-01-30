@@ -12,24 +12,53 @@ use yii\web\JsExpression;
 use app\models\ticket\Proyectos;
 use yii\helpers\ArrayHelper;
 
+<<<<<<< HEAD
+=======
+//se agrega para indetificar al usuario y filtrar las empresas y proyectos
+$user = Yii::$app->user->identity;
+$empresasQuery = ClienteRazonSocial::find();
+
+if (!Yii::$app->user->can('admin')) {
+    if ($user->clienteRazonSocial) {
+        $empresasQuery->andWhere([
+            'id' => $user->clienteRazonSocial->id
+        ]);
+    }
+}
+
+$empresas = ArrayHelper::map(
+    $empresasQuery->all(),
+    'id',
+    'nombre'
+);
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 $proyectosList = Proyectos::getProyectosList();
 ?>
 <!-- Encabezado principal -->
 <div style="display: flex; justify-content: space-between; align-items: center;">
   <?php if (Yii::$app->controller->action->id === 'create'): ?>
+<<<<<<< HEAD
     <h1 style="font-size: 46px; font-weight: 800; color: #3f5f8f; margin: 0; padding: 0 0 10px 0; padding-left: 20px;">Crear Ticket</h1>
+=======
+    <h1 style="font-size: 46px; font-weight: 800; color: #0369a1; margin: 0; padding: 0 0 10px 0; padding-left: 20px;">Crear Ticket</h1>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
   <?php endif; ?>
 
 
   <!-- Botones de Crear y Eliminar  -->
   <div class="form-group">
+<<<<<<< HEAD
     <div>
+=======
+    <div class="ibox">
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
       <!-- Botón y logica para crear un nuevo ticket -->
       <?php $form = ActiveForm::begin(['id' => 'form-ticket', 'options' => ['enctype' => 'multipart/form-data']]) ?>
 
       <?= $form->field($model->ticket_detalle, 'ticket_detalle_array')->hiddenInput()->label(false) ?>
 
       <?= Html::submitButton(
+<<<<<<< HEAD
         $model->isNewRecord  ? '<i class=" aria-hidden="true"></i> CREAR TICKET'  : '<i class="fa fa-floppy-o" aria-hidden="true"></i> GUARDAR CAMBIOS',
         [
           'class' => 'btn',
@@ -39,6 +68,17 @@ $proyectosList = Proyectos::getProyectosList();
       ) ?>
       <?= Html::a(
         'CANCELAR',
+=======
+        $model->isNewRecord  ? '<i class=" aria-hidden="true"></i> Crear Ticket'  : '<i class="fa fa-floppy-o" aria-hidden="true"></i> GUARDAR CAMBIOS',
+        [
+          'class' => 'btn',
+          'id' => 'btnGuardarTicket',
+          'style' => 'background-color: #114d73; color: white; border-radius: 9999px; padding: 8px 20px; font-weight: 600;'
+        ]
+      ) ?>
+      <?= Html::a(
+        'Cancelar',
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
         ['index'],
         [
           'class' => 'btn',
@@ -68,7 +108,11 @@ $proyectosList = Proyectos::getProyectosList();
                 'pluginOptions' => [
                   'allowClear' => true
                 ],
+<<<<<<< HEAD
               ])->label("CLASIFICACIÓN");
+=======
+              ])->label("Clasificación:");
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               ?>
               <?php // $form->field($model, 'tipo_id')->dropDownList(EsysListaDesplegable::getItems('tipo_ticket'), ['prompt' => 'Tipo']) 
               ?>
@@ -101,9 +145,16 @@ $proyectosList = Proyectos::getProyectosList();
 
               <h5 style="font-size: 16px;" id="label_nombre_proyecto"></h5>
 
+<<<<<<< HEAD
               <?= //Selecciona la EMPRESA
               $form->field($model, 'cliente_id')->widget(Select2::classname(), [
                 'data' => ArrayHelper::map(ClienteRazonSocial::find()->all(), 'id', 'nombre'), // Asegúrate que 'id' y 'nombre' existan
+=======
+              <?= 
+              //Selecciona la EMPRESA
+              $form->field($model, 'cliente_id')->widget(Select2::classname(), [
+                'data' => $empresas,
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                 'language' => 'es',
                 'options' =>
                 [
@@ -114,7 +165,11 @@ $proyectosList = Proyectos::getProyectosList();
                 [
                   'allowClear' => true
                 ],
+<<<<<<< HEAD
               ])->label("SELECCIONA LA EMPRESA");
+=======
+              ])->label("Selecciona la EMPRESA:");
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               ?>
               <HR>
 
@@ -131,7 +186,11 @@ $proyectosList = Proyectos::getProyectosList();
                 'pluginOptions' => [
                   'allowClear' => true,
                 ],
+<<<<<<< HEAD
               ])->label("CENTRO DE TRABAJO");
+=======
+              ])->label("Centro de Trabajo:");
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               ?>
 
               <?= $form->field($model, 'proyecto_text')->textInput([
@@ -158,7 +217,11 @@ $proyectosList = Proyectos::getProyectosList();
                 'pluginOptions' => [
                   'allowClear' => true,
                 ],
+<<<<<<< HEAD
               ])->label("PRODUCTO AL QUE IMPACTA");
+=======
+              ])->label("Producto al que impacta:");
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               ?>
 
               <?php $userId = Yii::$app->user->id; ?>
@@ -222,16 +285,26 @@ $proyectosList = Proyectos::getProyectosList();
                   word-break: break-word;
                 }
               </style>
+<<<<<<< HEAD
               <div class="rhinus-section-title">
                 <h5 class="rhinus-section-title__text">DESCRIPCIÓN</h5>
+=======
+              <div class="ibox-title" style="background-color:#46a9d0; color: white; padding: 10px; text-align: center; border-radius: 4px; font-weight: bold;">
+                <h5 style="margin: 0; color: white;">Descripcion</h5>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               </div>
 
               <?= $form->field($model, 'descripcion')->textarea(['rows' => 4, 'disabled' => $model->id ? true :  false]) ?>
 
 
               <?php if ($model->id): ?>
+<<<<<<< HEAD
                 <div class="rhinus-section-title">
                   <h5 class="rhinus-section-title__text">NOTAS DE SEGUIMIENTO</h5>
+=======
+                <div class="ibox-title" style="background-color: #46a9d0; color: white; padding: 10px; text-align: center; border-radius: 4px; font-weight: bold;">
+                  <h5 style="margin: 0; color: white;">Notas de seguimiento</h5>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                 </div>
                 <?= $form->field($model, 'nota')->textarea(['rows' => 4]) ?>
               <?php endif ?>
@@ -246,7 +319,10 @@ $proyectosList = Proyectos::getProyectosList();
 
         <div class="ibox-content">
           <?php
+<<<<<<< HEAD
           
+=======
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
           // Definir la clase de estilo dependiendo del permiso
           $styleAsignado = Yii::$app->user->can('seguimiento') ? '' : 'style="display:none"';
           ?>
@@ -279,8 +355,13 @@ $proyectosList = Proyectos::getProyectosList();
             ?>
           </div>
 
+<<<<<<< HEAD
           <div class="rhinus-section-title">
             <h5 class="rhinus-section-title__text">EVIDENCIA DEL TICKET</h5>
+=======
+          <div class="ibox-title" style="background-color: #46a9d0; color: white; padding: 10px; text-align: center; border-radius: 4px; font-weight: bold; margin: 32px 0 20px;">
+            <h5 style="margin: 0; color: white;">Evidencia del Ticket</h5>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
           </div>
 
 
@@ -302,7 +383,11 @@ $proyectosList = Proyectos::getProyectosList();
           <?php if ($model->id): ?>
             <div class="ibox">
               <div class="ibox-title">
+<<<<<<< HEAD
                 <h5 class="rhinus-section-title__text"></h5>Archivos relacionados</h5>
+=======
+                <h5>Archivos relacionados</h5>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
               </div>
               <div class="ibox-content">
                 <table class="table table-striped">
@@ -336,6 +421,7 @@ $proyectosList = Proyectos::getProyectosList();
 
   <?php ActiveForm::end(); ?>
 
+<<<<<<< HEAD
   <div id="modalAviso" class="rhinus-modal" style="display: none;">
   <div class="rhinus-modal__dialog">
    
@@ -354,13 +440,31 @@ $proyectosList = Proyectos::getProyectosList();
     <button id="btnCerrarModalAviso" class="rhinus-modal__btn">
       CONTINUAR
     </button>
+=======
+  <div id="modalAviso" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.25);">
+    <div style="background: #fff; width: 360px; max-width: 95vw; margin: 100px auto; border-radius: 14px; box-shadow: 0 6px 32px rgba(0,0,0,.15); padding: 32px 26px; display: flex; flex-direction: column; align-items: center;">
+      <div style="font-size: 42px; color:rgb(0, 162, 255); margin-bottom: 14px;">
+        &#9888;
+      </div>
+      <h2 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #222;">¡AVISO!</h2>
+      <p style="margin: 16px 0 30px 0; color: #222; text-align: center; font-size: 1.01rem; line-height: 1.5;">
+        Antes de finalizar la creación del ticket, te informamos que, una vez emitida nuestra respuesta, si no recibimos contestación en un plazo de 24 horas, el ticket será cancelado y deberás generar uno nuevo en caso de requerir seguimiento. Para evitar su eliminación visita la parte de detalles del ticket y agrega una nota de seguimiento.
+      </p>
+      <button id="btnCerrarModalAviso" style="background: #0a1a35; color: #fff; border: none; border-radius: 40px; font-size: 1.1rem; padding: 8px 36px; cursor: pointer; font-weight: 600;">
+        Continuar
+      </button>
+    </div>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
   </div>
 </div>
 
 
+<<<<<<< HEAD
 </div>
 
 
+=======
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 <div class="display-none">
   <table>
     <tbody class="template_info_paquete">

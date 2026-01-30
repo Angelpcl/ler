@@ -61,7 +61,11 @@ $bttUrlDelete = Url::to(['delete?id=']);
                                     ['create'],
                                     [
                                         'class' => 'btn btn-success add',
+<<<<<<< HEAD
                                         'style' => 'background-color: #3f5f8f; color: white; border-radius: 9999px; padding: 8px 20px; font-weight: 600; white-space: nowrap;'
+=======
+                                        'style' => 'background-color: #114d73; color: white; border-radius: 9999px; padding: 8px 20px; font-weight: 600; white-space: nowrap;'
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                                     ]
                                 )
                                 : '' ?>

@@ -1070,9 +1070,15 @@ ul.nav-second-level {
   width: 100%;
   align-items: inherit;
 }
+<<<<<<< HEAD
 .navbar-static-top .dropdown-menu {/*aqui  */
   right: auto;
   left: 0;
+=======
+.navbar-static-top .dropdown-menu {
+  right: 0;
+  left: auto;
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 }
 .count-info .label {
   line-height: 12px;
@@ -9596,6 +9602,7 @@ body.md-skin {
     margin: 0;
   }
 }
+<<<<<<< HEAD
 /* dropdown redondito y sombritaa */
 .navbar .dropdown-menu{
   border-radius: 16px !important;
@@ -9606,3 +9613,5 @@ body.md-skin {
 }
 /*hhhhhhhhhhhhhhhhhhhhhhhhhhhh*/
 
+=======
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575

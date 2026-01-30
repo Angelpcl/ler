@@ -42,8 +42,13 @@ class Ticket extends \yii\db\ActiveRecord
 
     public static $statusList = [
         self::STATUS_ACTIVE     => 'NUEVO / SIN REVISAR',
+<<<<<<< HEAD
         self::STATUS_DESARROLLO  => 'SOLUCIÓN EN DESARROLO / ANALISIS',
         self::STATUS_PENDIENTE    => 'EN REVISIÓN / EL CLIENTE ESTA VALIDANDO',
+=======
+        self::STATUS_DESARROLLO  => 'SOLUCION EN DESARROLO / ANALISIS',
+        self::STATUS_PENDIENTE    => 'EN REVISION / EL CLIENTE ESTA VALIDANDO',
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
         self::STATUS_CERRADO   => 'SE HA RESUELTO CORRECTAMENTE',
     ];
 
@@ -71,9 +76,15 @@ class Ticket extends \yii\db\ActiveRecord
 
     public static $clasificacionList = [
         'NUEVO REQUERIMIENTO' => 'NUEVO REQUERIMIENTO',
+<<<<<<< HEAD
         'MODIFICACION' => 'MODIFICACIÓN',
         'ACTUALIZACION' => 'ACTUALIZACIÓN',
         'CORRECCION' => 'CORRECCIÓN',
+=======
+        'MODIFICACION' => 'MODIFICACION',
+        'ACTUALIZACION' => 'ACTUALIZACION',
+        'CORRECCION' => 'CORRECCION',
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
     ];
 
     public static $productoList = [
@@ -122,6 +133,7 @@ class Ticket extends \yii\db\ActiveRecord
      * {@inheritdoc}
      */
     public function rules()
+<<<<<<< HEAD
     {
         return [
             // [['tipo_id'], 'required'],
@@ -139,6 +151,48 @@ class Ticket extends \yii\db\ActiveRecord
             [['updated_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['updated_by' => 'id']],
         ];
     }
+=======
+{
+    return [
+
+        // CAMPOS OBLIGATORIOS AL CREAR TICKET
+        [['clasificacion', 'cliente_id', 'proyecto', 'producto', 'descripcion'], 'required'],
+
+        // Tipos numéricos
+        [['tipo_id', 'envio_id', 'is_libra_free', 'is_rembolso', 'is_condonacion',
+          'is_descuento_envio', 'num_rembolso', 'libra_free', 'is_used', 'status',
+          'created_at', 'created_by', 'updated_at', 'updated_by',
+          'cliente_id', 'asignado', 'condonacion_especial_id',
+          'telefono_cliente'], 'integer'],
+
+        // Strings
+        [['descripcion', 'proyecto', 'evidencia_', 'email_cliente', 'producto', 'clasificacion'], 'string'],
+        [['nota', 'fecha_rembolso', 'fecha_ticket'], 'string'],
+        [['ticket_evidencia'], 'string'],
+
+        // Archivos
+        [['ticket_evidencia_array'], 'file', 'maxFiles' => 5],
+
+        // Otros
+        [['clave'], 'string', 'max' => 10],
+        [['descuento_envio'], 'number'],
+
+        // Relaciones
+        [['created_by'], 'exist', 'skipOnError' => true,
+            'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
+
+        [['envio_id'], 'exist', 'skipOnError' => true,
+            'targetClass' => Envio::className(), 'targetAttribute' => ['envio_id' => 'id']],
+
+        [['tipo_id'], 'exist', 'skipOnError' => true,
+            'targetClass' => EsysListaDesplegable::className(), 'targetAttribute' => ['tipo_id' => 'id']],
+
+        [['updated_by'], 'exist', 'skipOnError' => true,
+            'targetClass' => User::className(), 'targetAttribute' => ['updated_by' => 'id']],
+    ];
+}
+
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 
     /**
      * {@inheritdoc}
@@ -150,7 +204,11 @@ class Ticket extends \yii\db\ActiveRecord
             'tipo_id' => 'Tipo',
             'envio_id' => 'Envio ID',
             'cliente_id' => 'Buscar cliente',
+<<<<<<< HEAD
             'asignado' => 'ASIGNADO A',
+=======
+            'asignado' => 'Asignado a',
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
             'descripcion' => '  ',
             'is_libra_free' => 'Is Libra Free',
             'is_descuento_envio' => 'Is Descuento Envio',
@@ -159,7 +217,11 @@ class Ticket extends \yii\db\ActiveRecord
             'descuento_envio' => 'Descuento Envio',
             'is_used' => 'Is Used',
             'is_condonacion' => 'Condonacion',
+<<<<<<< HEAD
             'status' => 'ESTATUS',
+=======
+            'status' => 'Estatus',
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
             'nota' => '  ',
             'ticket_evidencia' => 'Evidencia del Ticket',
             'created_at' => 'Created At',

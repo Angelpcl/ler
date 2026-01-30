@@ -28,6 +28,7 @@ AppAsset::register($this);
         <meta charset="<?= Yii::$app->charset ?>">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+<<<<<<< HEAD
         <?= Html::csrfMetaTags() ?>
         <title><?= Html::encode($this->title . ($this->title ? ' | ' : '') . Yii::$app->name) ?></title>
         <?php $this->head() ?>
@@ -78,6 +79,24 @@ AppAsset::register($this);
                         <!-- <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-label="Toggle navigation">
                             <i class="fa fa-reorder"></i>
                         </button>-->
+=======
+        <link href="http://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&amp;subset=latin" rel="stylesheet">
+        <?= Html::csrfMetaTags() ?>
+        <title><?= Html::encode($this->title . ($this->title? ' | ': '') . Yii::$app->name) ?></title>
+        <?php $this->head() ?>
+    </head>
+    <body data-url-root="<?= Url::home(true) ?>" class="top-navigation" >
+        <?php $this->beginBody() ?>
+        <div id="wrapper">
+            <div id="page-wrapper" class="white-bg">
+                <div class="row border-bottom ">
+                   <div style="background-color: #0369a1; padding: 15px; width: 100%;"></div>
+                    <nav class="navbar navbar-expand-lg navbar-static-top" role="navigation">
+                          <!--<a href="<?= Url::home(true) ?>" class="navbar-brand"><?= Yii::$app->name ?></a>-->
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-label="Toggle navigation">
+                            <i class="fa fa-reorder"></i>
+                        </button>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                         <!--<div class="navbar-collapse collapse"  id="navbar">
                                 <?= Yii::$app->nifty->get_menu() ?>
                         </div>-->
@@ -87,11 +106,17 @@ AppAsset::register($this);
                                 <div style="font-size: 40px; font-weight: bold; color:#0369a1; padding: 10px 30px 10px 50px; border-radius: 5px;">
                                         <img src="<?= Url::to('@web/img/Logo-Rhinos.png') ?>" alt="Logo" style="width: 150px; height: auto;">
                                 </div>
+<<<<<<< HEAD
 
                                 <!--VOLVEMOS AL MENU COMO QUIERO LO COMENTAMOS MIENTRAS-->
                                 <!--<?php if (Yii::$app->user->can('ticketView')): ?>-->
                                     <!-- Menú admin -->
                                     <!--<div class="dropdown">
+=======
+                                <?php if (Yii::$app->user->can('ticketView')): ?>
+                                    <!-- Menú admin -->
+                                    <div class="dropdown">
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color:#216aa5; font-weight: bold; font-size: 20px;">
                                             <i class="fa fa-tasks" aria-hidden="true"></i> <span class="caret"></span>
                                         </a>
@@ -102,8 +127,13 @@ AppAsset::register($this);
                                             <li><a href="<?= Url::to(['/operacion/ticket/index-productos']) ?>" style="color: black;" onmouseover="this.style.color='#0369a1'" onmouseout="this.style.color='black'"><i class="fa fa-folder-open"></i> Productos</a></li>
                                             <li><a href="<?= Url::to(['/operacion/ticket/index-clientes']) ?>" style="color: black;" onmouseover="this.style.color='#0369a1'" onmouseout="this.style.color='black'"><i class="fa fa-handshake-o"></i> Empresas</a></li>
                                         </ul>
+<<<<<<< HEAD
                                     </div>-->
                                <!-- <?php endif; ?>-->
+=======
+                                    </div>
+                                <?php endif; ?>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                             </div>
                             <!-- Íconos a la derecha -->
                             <div style="display: flex; align-items: center;">
@@ -113,6 +143,7 @@ AppAsset::register($this);
                                     ['data-method' => 'post', 'style' => 'color: black;', 'title' => 'Cerrar sesión']
                                 ) ?>
                             </div>
+<<<<<<< HEAD
                         </div>
                     </nav>
                 </div>
@@ -180,6 +211,14 @@ AppAsset::register($this);
                      NO SE TOCA.
                      ========================================================= -->
                 <?php /* ?>
+=======
+                        </div>      
+                    </nav>
+                </div>
+
+
+               <?php /* ?>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                 <div class="row border-bottom">
                     <nav class="navbar navbar-static-top  " role="navigation" style="margin-bottom: 0">
                         <?= Yii::$app->nifty->get_notification_dropdown() ?>
@@ -203,6 +242,7 @@ AppAsset::register($this);
                 </div>
                 */?>
 
+<<<<<<< HEAD
                 <!-- =========================================================
                      (4) PAGE HEADING: DEJAMOS SOLO EL TÍTULO
                      Breadcrumbs ya están en el TOPBAR (para que queden arriba como quieres).
@@ -213,6 +253,12 @@ AppAsset::register($this);
 
                         <?php /* MOVIDO A TOPBAR (para evitar duplicados)
                         <?= Breadcrumbs::widget([
+=======
+                <div style="padding-left: 40px;" class="row wrapper border-bottom white-bg page-heading" >
+                    <div class="col-sm-4" id = "page-title" >
+                        <h2><?=$this->title?></h2>
+                         <?= Breadcrumbs::widget([
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                             'homeLink' => [
                                 'label' => Yii::t('yii', 'Inicio'),
                                 'url'   => Yii::$app->homeUrl,
@@ -222,6 +268,7 @@ AppAsset::register($this);
                             'activeItemTemplate' => "<li class=\"breadcrumb-item \"><strong>{link}</strong></li>",
                             'tag' => 'ol',
                         ]) ?>
+<<<<<<< HEAD
                         */ ?>
                     </div>
                 </div>
@@ -235,6 +282,19 @@ AppAsset::register($this);
                     <div class="float-right">Versión <strong><?=Yii::$app->version?></strong></div>
                     <div>
                         <p class="text-sm">Powered by <strong><a target='_blank' href="http://lerco.mx">Lerco Solutions</a></strong>
+=======
+                    </div>
+                </div>
+
+                <div id="page-content" class=" wrapper wrapper-content animated fadeInRight" >
+                  <!--  <?= Alert::widget(); ?>-->
+                    <?= $content ?>
+                </div>
+                <div id="footer" class="footer">
+                    <div class="float-right">Versión <strong><?=Yii::$app->version?></strong></div>
+                    <div>
+                        <p class="text-sm">Powered by <strong><a target='_blank' href="http://lerco.mx">Lerco solutions</a></strong>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
                             &#0169; <?= date('Y') . ' ' . Yii::$app->name?>
                         </p>
                     </div>
@@ -243,6 +303,10 @@ AppAsset::register($this);
             </div>
         </div>
 
+<<<<<<< HEAD
+=======
+        
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
         <?php $this->endBody() ?>
     </body>
 </html>

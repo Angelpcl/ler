@@ -21,6 +21,10 @@ use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
+<<<<<<< HEAD
+=======
+use yii\data\ActiveDataProvider; //  AQUÍ SÍ
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 
 /**
  * Default controller for the `operacion` module
@@ -47,6 +51,7 @@ class TicketController extends \app\controllers\AppController
 
     //se cambien el action index
     //se actulizó par que haga los flitrados para los tickets
+<<<<<<< HEAD
     public function actionIndex($status = null)
     {
         // Permisos para botones (ver, editar, eliminar)
@@ -75,6 +80,64 @@ class TicketController extends \app\controllers\AppController
         ]);
     }
 
+=======
+    //use yii\data\ActiveDataProvider;
+
+public function actionIndex($status = null)
+{
+    $user = Yii::$app->user;
+
+    $can = [
+        'update' => $user->can('ticketUpdate'),
+        'delete' => $user->can('ticketDelete'),
+    ];
+
+    //  QUERY BASE (la usamos para TODO)
+    $query = Ticket::find();
+
+    // 🔒 Si NO es admin → solo sus tickets
+    if (!$user->can('admin')) {
+        $query->andWhere([
+            'or',
+            ['created_by' => $user->id],
+            ['asignado' => $user->id], // opcional pero recomendado
+        ]);
+    }
+
+    // 🔹 CONTADORES
+    $contadorNuevos = (clone $query)
+        ->andWhere(['status' => Ticket::STATUS_ACTIVE])
+        ->count();
+
+    $contadorDesarrollo = (clone $query)
+        ->andWhere(['status' => Ticket::STATUS_DESARROLLO])
+        ->count();
+
+    $contadorFinalizados = (clone $query)
+        ->andWhere(['status' => Ticket::STATUS_CERRADO])
+        ->count();
+
+    // 🔹 TABLA (ESTO ES LO QUE TE FALTABA)
+    $dataProvider = new ActiveDataProvider([
+        'query' => $query,
+        'pagination' => [
+            'pageSize' => 10,
+        ],
+        'sort' => [
+            'defaultOrder' => ['id' => SORT_DESC],
+        ],
+    ]);
+
+    return $this->render('index', [
+        'can' => $can,
+        'dataProvider' => $dataProvider,
+        'contadorNuevos' => $contadorNuevos,
+        'contadorDesarrollo' => $contadorDesarrollo,
+        'contadorFinalizados' => $contadorFinalizados,
+    ]);
+}
+
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 
     public function actionIndexProyectos()
     {
@@ -1115,6 +1178,10 @@ class TicketController extends \app\controllers\AppController
         return $pdf->render();
     }
 
+<<<<<<< HEAD
+=======
+    //lo modifique aqui para hacer el filtrado 
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
     public function actionTicketsJsonBtt()
     {
         return ViewTicket::getJsonBtt(Yii::$app->request->get());
@@ -1347,6 +1414,80 @@ class TicketController extends \app\controllers\AppController
         return null;
     }
 
+<<<<<<< HEAD
+=======
+
+    //creacion de descarga cv
+    public function actionExportCsv($dia = null, $mes = null, $anio = null, $status = null)
+{
+    // SOLO ADMIN (RBAC)
+    if (Yii::$app->user->isGuest || !Yii::$app->user->can('admin')) {
+        throw new \yii\web\ForbiddenHttpException('No tienes permiso para descargar este archivo.');
+    }
+
+    $query = Ticket::find();
+
+    // FILTRO POR FECHA (DÍA / MES / AÑO)
+    if (!empty($dia) && !empty($mes) && !empty($anio)) {
+        $fechaInicio = strtotime("$anio-$mes-$dia 00:00:00");
+        $fechaFin    = strtotime("$anio-$mes-$dia 23:59:59");
+
+        $query->andWhere(['between', 'created_at', $fechaInicio, $fechaFin]);
+    }
+
+    // FILTRO POR ESTATUS
+    if ($status !== null && $status !== '') {
+        $query->andWhere(['status' => $status]);
+    }
+
+    $tickets = $query
+        ->orderBy(['id' => SORT_DESC])
+        ->all();
+
+    // HEADERS CSV
+    Yii::$app->response->headers->set('Content-Type', 'text/csv; charset=UTF-8');
+    Yii::$app->response->headers->set(
+        'Content-Disposition',
+        'attachment; filename="tickets_' . date('Ymd_His') . '.csv"'
+    );
+
+    $output = fopen('php://output', 'w');
+
+    // BOM para Excel (acentos correctos)
+    fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+    // ENCABEZADOS CSV
+    fputcsv($output, [
+        'ID',
+        'Clave',
+        'Empresa',
+        'Proyecto',
+        'Producto',
+        'Estatus',
+        'Creado Por',
+        'Fecha de Creación',
+    ]);
+
+    // DATOS
+    foreach ($tickets as $ticket) {
+        fputcsv($output, [
+            $ticket->id,
+            $ticket->clave,
+            $ticket->cliente->nombre ?? '',
+            $ticket->proyecto ?? '',
+            $ticket->producto ?? '',
+            Ticket::$statusList[$ticket->status] ?? $ticket->status,
+            $ticket->user->username ?? '',
+            date('Y-m-d H:i:s', $ticket->created_at),
+        ]);
+    }
+
+    fclose($output);
+    Yii::$app->end();
+}
+
+
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
     /*public function actionUploadEvidenciaAjax()
 {
       Yii::$app->response->format = Response::FORMAT_JSON;

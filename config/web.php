@@ -135,7 +135,11 @@ $config = [
 
     'mailer'           => [
       'class'            => 'yii\swiftmailer\Mailer',
+<<<<<<< HEAD
       'useFileTransport' => true, //false 
+=======
+      'useFileTransport' => true,//es false 
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
       'transport'        => [
         'class'      => 'Swift_SmtpTransport',
         'host'       => 'lercomx.com',

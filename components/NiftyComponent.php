@@ -112,7 +112,11 @@ class NiftyComponent extends Component
 		ob_start();
 ?>
 		<div class="navbar-header">
+<<<<<<< HEAD
 			<!--<a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>-->
+=======
+			<a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+>>>>>>> c5543fd1d9ded4cd4cf5f0273bd2bed240034575
 			<form role="search" class="navbar-form-custom" action="search_results.html">
 				<div class="form-group">
 					<input type="text" placeholder="Search for something..." class="form-control" name="top-search" id="top-search">
